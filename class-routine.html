@@ -345,7 +345,7 @@ body::after{
 /* Progress */
 
 .prog{
-  padding:14px 16px;
+  padding:14px 16px 16px;
   margin-bottom:22px;
 }
 
@@ -362,21 +362,57 @@ body::after{
   font-weight:500;
 }
 
-.bar{
-  height:10px;
-  border-radius:99px;
-  margin-top:10px;
-  overflow:hidden;
-  background:color-mix(in srgb,var(--a) 14%,transparent);
+/* Day-wise ticks */
+
+.wk{
+  display:flex;
+  justify-content:space-between;
+  gap:6px;
+  margin-top:12px;
 }
 
-.bar i{
-  display:block;
-  height:100%;
-  width:0;
-  border-radius:inherit;
-  background:linear-gradient(90deg,var(--a),var(--b));
-  transition:width 1.1s cubic-bezier(.2,.8,.2,1) .25s;
+.wk .d{
+  flex:1;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:5px;
+  min-width:0;
+}
+
+.wk .c{
+  width:32px;
+  height:32px;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  font-size:.85rem;
+  font-weight:700;
+  color:var(--muted);
+  background:transparent;
+  border:2px solid var(--line);
+  transition:background .35s,border-color .35s,transform .35s;
+}
+
+.wk .c svg{
+  width:17px;
+  height:17px;
+  stroke:var(--onA);
+  fill:none;
+  stroke-width:3;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}
+
+.wk .d.done .c{
+  background:linear-gradient(135deg,var(--a),var(--b));
+  border-color:transparent;
+}
+
+.wk .d.now .c{
+  border-color:var(--a);
+  color:var(--a);
+  box-shadow:0 0 0 4px color-mix(in srgb,var(--a) 18%,transparent);
 }
 
 /* Routine Cards */
@@ -476,36 +512,37 @@ body::after{
   isolation:isolate;
   overflow:hidden;
   background:
-    radial-gradient(circle at 10% 15%,rgba(255,255,255,.28),transparent 25%),
-    radial-gradient(circle at 90% 85%,rgba(255,255,255,.2),transparent 28%),
-    linear-gradient(135deg,#4263eb 0%,#7950d9 48%,#e76b9b 100%);
-  border:2px solid rgba(255,255,255,.55);
-  box-shadow:0 7px 0 #5145a5;
+    radial-gradient(120% 80% at 0% 0%,rgba(255,255,255,.30),transparent 55%),
+    radial-gradient(90% 70% at 100% 100%,rgba(255,196,224,.28),transparent 60%),
+    linear-gradient(145deg,#3f63e8 0%,#6f55d8 50%,#d9669a 100%);
+  border:2px solid rgba(255,255,255,.5);
+  box-shadow:
+    0 7px 0 #5145a5,
+    inset 0 1px 0 rgba(255,255,255,.55),
+    inset 0 -30px 60px -30px rgba(40,20,110,.35);
   color:white;
 }
 
+/* সূক্ষ্ম দানাদার টেক্সচার */
 .fc.holiday::before{
   content:"";
   position:absolute;
-  width:190px;
-  height:190px;
-  border-radius:50%;
-  top:-95px;
-  right:-55px;
-  background:rgba(255,255,255,.10);
+  inset:0;
   z-index:-1;
+  pointer-events:none;
+  background-image:var(--grain);
+  opacity:.2;
+  mix-blend-mode:soft-light;
 }
 
+/* উপরে কাচের মতো হালকা ঝিলিক */
 .fc.holiday::after{
   content:"";
   position:absolute;
-  width:150px;
-  height:150px;
-  border-radius:50%;
-  bottom:-90px;
-  left:-45px;
-  background:rgba(255,255,255,.10);
+  inset:0;
   z-index:-1;
+  pointer-events:none;
+  background:linear-gradient(180deg,rgba(255,255,255,.2) 0%,rgba(255,255,255,0) 42%);
 }
 
 .fc.holiday .fc-day,
@@ -553,52 +590,6 @@ body::after{
   font-size:.85rem;
   font-weight:600;
   color:white;
-}
-
-/* Floating Sparkles */
-
-.holiday-stars{
-  position:absolute;
-  inset:0;
-  pointer-events:none;
-  z-index:1;
-  overflow:hidden;
-}
-
-.holiday-stars span{
-  position:absolute;
-  color:rgba(255,255,255,.85);
-  font-size:25px;
-  line-height:1;
-  animation:holidayFloat 3s ease-in-out infinite alternate;
-}
-
-.holiday-stars span:nth-child(1){
-  top:20%;
-  right:12%;
-}
-
-.holiday-stars span:nth-child(2){
-  top:55%;
-  left:9%;
-  animation-delay:.7s;
-}
-
-.holiday-stars span:nth-child(3){
-  bottom:12%;
-  right:15%;
-  animation-delay:1.2s;
-}
-
-.holiday-stars span:nth-child(4){
-  top:12%;
-  left:20%;
-  animation-delay:.4s;
-}
-
-@keyframes holidayFloat{
-  from{transform:translateY(0) rotate(0deg)}
-  to{transform:translateY(-12px) rotate(20deg)}
 }
 
 /* Navigation Dots */
@@ -653,9 +644,8 @@ footer{
   .title{font-size:1.25rem}
   .fc-day{font-size:1.35rem}
   .logo-sm img{height:44px}
-}
-
-@media(prefers-reduced-motion:reduce){
+  .wk .c{width:28px;height:28px}
+  @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{
     transition:none!important;
@@ -773,9 +763,7 @@ footer{
       <span id="pt"></span>
     </div>
 
-    <div class="bar">
-      <i id="pb"></i>
-    </div>
+    <div class="wk" id="wk" role="list"></div>
 
   </section>
 
@@ -931,17 +919,11 @@ for(var k=0;k<=last;k++){
 
     var holidayMessage=
       d===5
-        ?"জুমার দিন। ইবাদত, পরিবার ও নিজের জন্য কিছুটা সময় রাখো।"
+        ?"সাপ্তাহিক ছুটি। বিশ্রামের পাশাপাশি নতুন সপ্তাহের প্রস্তুতিও হোক।"
         :"সাপ্তাহিক ছুটি। বিশ্রামের পাশাপাশি নতুন সপ্তাহের প্রস্তুতিও হোক।";
 
     body=`
 
-      <div class="holiday-stars" aria-hidden="true">
-        <span>✦</span>
-        <span>✦</span>
-        <span>✦</span>
-        <span>✦</span>
-      </div>
 
       <div class="off">
 
@@ -1194,19 +1176,61 @@ document.addEventListener("keydown",function(e){
 
 });
 
-/* ===== WEEKLY PROGRESS ===== */
+/* ===== WEEKLY PROGRESS (দিনভিত্তিক টিক সহ) ===== */
 
-var done=Math.min(5,dow);
+var SCHOOL_END_HOUR=16;   /* স্কুল ছুটি: বিকাল ৪টা */
+
+var hr=today.getHours();
+var done=0;
+var wkEl=$("wk");
+
+var CHECK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+
+for(var i=0;i<5;i++){
+
+  var state="";
+
+  if(dow>=5){
+
+    state="done";                      /* শুক্র/শনি: সপ্তাহ শেষ */
+
+  }else if(i<dow){
+
+    state="done";
+
+  }else if(i===dow){
+
+    state=hr>=SCHOOL_END_HOUR?"done":"now";
+
+  }
+
+  if(state==="done")done++;
+
+  var item=document.createElement("div");
+
+  item.className="d"+(state?" "+state:"");
+  item.setAttribute("role","listitem");
+
+  item.setAttribute(
+    "aria-label",
+    DAYS[i]+(
+      state==="done"?" সম্পন্ন":
+      state==="now"?" আজ":""
+    )
+  );
+
+  item.innerHTML=
+    '<span class="c">'+
+      (state==="done"?CHECK:bn(i+1))+
+    '</span>'+
+    '';
+
+  wkEl.appendChild(item);
+
+}
 
 $("pt").textContent=
   bn(done)+"/"+bn(5)+" দিন";
-
-setTimeout(function(){
-
-  
-$("pb").style.width=(done/5*100)+"%";
-
-},80);
 
 /* ===== INFORMATION MODAL ===== */
 
