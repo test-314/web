@@ -3,7 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#2e5bd6">
+<meta name="theme-color" content="#eef3fc">
+<meta name="color-scheme" content="light">
 <title>আর্কাইভ • অমিত্রাক্ষর '২৮</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -11,6 +12,7 @@
 
 <style>
 :root{
+  color-scheme:light;
   --bg:#eef3fc;
   --glass:rgba(255,255,255,.66);
   --edge:rgba(255,255,255,.95);
@@ -29,41 +31,7 @@
   padding-top:env(safe-area-inset-top,0px);
 }
 
-@media(prefers-color-scheme:dark){
-  :root:not([data-theme="light"]){
-    --bg:#0a1127;
-    --glass:rgba(22,32,64,.55);
-    --edge:rgba(255,255,255,.09);
-    --text:#eef2ff;
-    --muted:#a2afd0;
-    --a:#7ea2ff;
-    --b:#38bdf8;
-    --plate:rgba(255,255,255,.93);
-    --shadow:0 24px 60px -26px rgba(0,0,0,.8);
-    --line:#2a3965;
-    --tile:#16203f;
-    --onA:#0a1127;
-    --dot:rgba(126,162,255,.22);
-  }
-}
-
-:root[data-theme="dark"]{
-  --bg:#0a1127;
-  --glass:rgba(22,32,64,.55);
-  --edge:rgba(255,255,255,.09);
-  --text:#eef2ff;
-  --muted:#a2afd0;
-  --a:#7ea2ff;
-  --b:#38bdf8;
-  --plate:rgba(255,255,255,.93);
-  --shadow:0 24px 60px -26px rgba(0,0,0,.8);
-  --line:#2a3965;
-  --tile:#16203f;
-  --onA:#0a1127;
-  --dot:rgba(126,162,255,.22);
-}
-
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;color-scheme:light}
 
 *{box-sizing:border-box;margin:0}
 
@@ -329,10 +297,68 @@ footer{
     animation:none!important;
   }
 }
+
+/* Full-page loading screen */
+#page-loader{
+  position:fixed;
+  inset:0;
+  z-index:99999;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:#eef3fc;
+  opacity:1;
+  visibility:visible;
+  transition:opacity .5s ease,visibility .5s ease;
+}
+#page-loader.hide{
+  opacity:0;
+  visibility:hidden;
+  pointer-events:none;
+}
+.loader-content{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:15px;
+}
+.loader-spinner{
+  width:44px;
+  height:44px;
+  border:4px solid #c9d6f3;
+  border-top-color:#2e5bd6;
+  border-radius:50%;
+  animation:spin .8s linear infinite;
+}
+.loader-text{
+  color:#1b2440;
+  font-size:1.05rem;
+  font-weight:600;
+  letter-spacing:.2px;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+#website-content{
+  opacity:0;
+  visibility:hidden;
+}
+#website-content.ready{
+  opacity:1;
+  visibility:visible;
+  transition:opacity .65s ease;
+}
 </style>
 </head>
 
 <body>
+
+<div id="page-loader">
+  <div class="loader-content">
+    <div class="loader-spinner"></div>
+    <div class="loader-text">পেইজ লোড হচ্ছে…</div>
+  </div>
+</div>
+
+<div id="website-content">
 
 <div class="blob b1"></div>
 <div class="blob b2"></div>
@@ -392,5 +418,26 @@ footer{
 
 </div>
 
+<script>
+window.addEventListener("load", async function () {
+  const loader = document.getElementById("page-loader");
+  const website = document.getElementById("website-content");
+  const images = Array.from(document.images);
+
+  await Promise.all(images.map(img => {
+    if (img.complete) return Promise.resolve();
+    return new Promise(resolve => {
+      img.addEventListener("load", resolve, { once:true });
+      img.addEventListener("error", resolve, { once:true });
+    });
+  }));
+
+  if (document.fonts) await document.fonts.ready;
+
+  website.classList.add("ready");
+  requestAnimationFrame(() => loader.classList.add("hide"));
+});
+</script>
+</div>
 </body>
 </html>
