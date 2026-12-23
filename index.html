@@ -344,7 +344,8 @@ body::after {
   grid-template-columns:1fr 1fr;
   gap:14px;
 
-  margin-bottom:24px;
+  /* Keep the complete footer clearly separated from the four main CTA cards. */
+  margin-bottom:38px;
 }
 
 .g.el {
@@ -446,9 +447,42 @@ footer {
   font-size:.88rem;
   line-height:1.8;
 
-  padding:4px 6px 0;
+  padding:0 6px;
 
   animation:fade .8s ease .4s backwards;
+}
+
+.footer-tutorial {
+  display:inline-flex;
+  align-items:flex-start;
+  gap:3px;
+  margin:0 0 2px;
+  color:#2e5bd6;
+  font-size:.88rem;
+  font-weight:600;
+  line-height:1.5;
+  text-decoration:none;
+  transition:color .2s ease, transform .2s ease;
+}
+
+.footer-tutorial:hover {
+  color:#2048b5;
+  transform:translateY(-1px);
+}
+
+.footer-tutorial-arrow {
+  display:inline-block;
+  font-family:Arial,sans-serif;
+  font-size:1em;
+  font-weight:600;
+  line-height:1;
+  transform:translateY(-2px);
+}
+
+.footer-tutorial:focus-visible {
+  outline:2px solid rgba(46,91,214,.45);
+  outline-offset:4px;
+  border-radius:3px;
 }
 
 /* =========================
@@ -466,6 +500,97 @@ footer {
   from {
     opacity:0;
   }
+}
+
+
+/* =========================
+   TUTORIAL CTA — SLIDING PLAY CAPSULE
+========================= */
+.tutorial-cta {
+  position:fixed;
+  right:max(18px, env(safe-area-inset-right, 0px));
+  left:auto;
+  bottom:max(18px, env(safe-area-inset-bottom, 0px));
+  z-index:1000;
+  width:66px;
+  height:66px;
+  padding:0;
+  border:1px solid rgba(255,255,255,.98);
+  border-radius:22px;
+  background:linear-gradient(145deg,#fff 0%,#f8faff 100%);
+  color:#285bd4;
+  box-shadow:0 5px 0 rgba(46,91,214,.20), 0 11px 25px rgba(32,61,125,.16), inset 0 1px 0 #fff;
+  cursor:pointer;
+  display:block;
+  overflow:hidden;
+  white-space:nowrap;
+  -webkit-tap-highlight-color:transparent;
+  transition:width .62s cubic-bezier(.22,1,.36,1), box-shadow .3s ease, transform .3s ease, border-radius .4s ease;
+  will-change:width;
+}
+.tutorial-cta:hover {
+  box-shadow:0 6px 0 rgba(46,91,214,.22), 0 15px 30px rgba(32,61,125,.20), 0 0 0 5px rgba(55,105,220,.07), inset 0 1px 0 #fff;
+  transform:translateY(-2px);
+}
+.tutorial-cta:active { transform:translateY(1px) scale(.985); }
+.tutorial-cta:focus-visible { outline:3px solid rgba(55,105,220,.35); outline-offset:4px; }
+
+.tutorial-cta .play-disc {
+  position:absolute;
+  top:6px;
+  right:6px;
+  width:52px;
+  height:52px;
+  border-radius:17px;
+  display:grid;
+  place-items:center;
+  color:#fff;
+  background:linear-gradient(145deg,#4779ec 0%,#2d5dcc 72%,#2854ba 100%);
+  box-shadow:0 4px 0 #20489f, 0 7px 13px rgba(46,91,214,.22), inset 0 1px 0 rgba(255,255,255,.30);
+  transform:translateX(0) rotate(0deg);
+  transition:transform .68s cubic-bezier(.22,1,.36,1), border-radius .42s ease, box-shadow .3s ease;
+  will-change:transform;
+}
+.tutorial-cta .play-disc svg { width:20px; height:20px; fill:currentColor; margin-left:2px; }
+
+.tutorial-cta .cta-label {
+  position:absolute;
+  left:76px;
+  right:13px;
+  top:50%;
+  opacity:0;
+  transform:translate(12px,-50%);
+  color:#171717;
+  font:700 1.06rem "Hind Siliguri","Noto Sans Bengali",sans-serif;
+  letter-spacing:.05px;
+  pointer-events:none;
+  width:max-content;
+  padding-bottom:3px;
+  border-bottom:2px solid #3264d5;
+  transition:opacity .24s ease .16s, transform .48s cubic-bezier(.22,1,.36,1) .10s;
+}
+
+.tutorial-cta.is-expanded {
+  width:224px;
+  border-radius:22px;
+  box-shadow:0 5px 0 rgba(46,91,214,.20), 0 13px 27px rgba(32,61,125,.18), 0 0 0 5px rgba(55,105,220,.055), inset 0 1px 0 #fff;
+}
+.tutorial-cta.is-expanded .play-disc {
+  transform:translateX(-158px) rotate(-5deg);
+  border-radius:17px;
+  box-shadow:0 4px 0 #20489f, 0 8px 15px rgba(46,91,214,.25), inset 0 1px 0 rgba(255,255,255,.30);
+}
+.tutorial-cta.is-expanded .cta-label {
+  opacity:1;
+  transform:translate(0,-50%);
+}
+
+@media(max-width:520px) {
+  .tutorial-cta { right:14px; left:auto; bottom:max(14px, env(safe-area-inset-bottom, 0px)); }
+  .tutorial-cta.is-expanded { width:min(224px, calc(100vw - 28px)); }
+}
+@media(prefers-reduced-motion:reduce) {
+  .tutorial-cta, .tutorial-cta .play-disc, .tutorial-cta .cta-label { transition:none!important; }
 }
 
 /* =========================
@@ -655,6 +780,12 @@ footer {
 
     <footer>
 
+      <a class="footer-tutorial"
+         href="https://drive.google.com/file/d/1Nde4S46vRlKHphFpD439XK4ZrwxWjbok/view?usp=drivesdk"
+         target="_blank" rel="noopener noreferrer">
+        Tutorial দেখুন<span class="footer-tutorial-arrow" aria-hidden="true">↗</span>
+      </a>
+
       <div>© অমিত্রাক্ষর '২৮ (ঝিউবিওক) since 2026</div>
 
       <div>Developed by M. A. Hamza</div>
@@ -662,6 +793,9 @@ footer {
     </footer>
 
   </div>
+
+
+
 
 </div>
 
@@ -726,6 +860,9 @@ footer {
   }
 })();
 </script>
+
+
+
 
 </body>
 </html>
